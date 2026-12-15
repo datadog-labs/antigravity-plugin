@@ -5,7 +5,7 @@ description: Configures or troubleshoots the plugin's Datadog MCP server. Use wh
 
 ## Datadog MCP Server
 
-The id of the Datadog MCP Server referenced on this document is `datadog-antigravity`. You MUST use this specific server even if there are other Datadog servers.
+The id of the Datadog MCP Server referenced on this document is `datadog_mcp`. You MUST use this specific server even if there are other Datadog servers.
 
 ## Shared reference
 
@@ -32,16 +32,15 @@ The server is configured but not responding. Read the current domain from the re
 - **Authentication.** The authentication may have expired or was never completed, and the user needs to follow these steps:
 
   In the Antigravity app or IDE:
-  1. In the sidebar, click **Customizations**, then select the Datadog plugin on the **Installed** tab
-  2. On the plugin's **MCP** tab, click the ⋮ menu next to `datadog-antigravity` and select **Restart**
-  3. When the **Sign in required** banner appears, click **Go to Accounts** (or open the plugin's **Accounts** tab)
-  4. Click **Sign in**, log in to Datadog in the browser, and approve the access request
-  5. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
+  1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
+  2. Open the plugin's **Accounts** tab. If it already shows **CONNECTED**, open the plugin's **MCP** tab and select **Restart** from the ⋮ menu next to `mcp`
+  3. If the **Accounts** tab shows **Sign in**, click it, log in to Datadog in the browser, and approve the access request
+  4. Return to Antigravity and retry the original Datadog request
 
   In the Antigravity CLI:
-  1. Run the command `/mcp`, reload the MCP configuration, and authenticate the `datadog-antigravity` server when prompted
+  1. Run the command `/mcp`, reload the MCP configuration, and authenticate the `datadog_mcp` server when prompted
 
-- **Network or access.** The user's network may be blocking the connection, or their Datadog account may not have API access, like not having the `MCP Read` permission.
+- **Network or access.** The user's network may be blocking the connection, or their Datadog account or organization may not have MCP access: the user may lack the `MCP Read` permission, or an admin may have turned off **MCP Access** for the organization. See [required permissions](https://docs.datadoghq.com/mcp_server/setup/#required-permissions).
 
 If the domain looks wrong, suggest running the [Domain Flow](#domain-flow) to correct it.
 
@@ -74,15 +73,14 @@ Changes the Datadog MCP domain the server connects to.
 4. Tell the user the domain has been changed and to follow these steps:
 
    In the Antigravity app or IDE:
-   1. In the sidebar, click **Customizations**, then select the Datadog plugin on the **Installed** tab
-   2. On the plugin's **MCP** tab, click the ⋮ menu next to `datadog-antigravity` and select **Restart**
-   3. When the **Sign in required** banner appears, click **Go to Accounts** (or open the plugin's **Accounts** tab)
-   4. Click **Sign in**, log in to Datadog in the browser, and approve the access request
-   5. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
+   1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
+   2. Click **Go to Accounts** (or open the plugin's **Accounts** tab)
+   3. Click **Sign in**, log in to Datadog in the browser, and approve the access request
+   4. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
 
    In the Antigravity CLI:
    1. Run the command `/mcp` and reload the MCP configuration
-   2. Authenticate the `datadog-antigravity` server when prompted
+   2. Authenticate the `datadog_mcp` server when prompted
 
 ## Organization Flow
 
@@ -94,13 +92,13 @@ Ask the user if they want to use an organization on the same domain or on a diff
   - The user needs to reauthenticate and, during sign-in, choose the target organization in the browser, using the following steps:
 
     In the Antigravity app or IDE:
-    1. In the sidebar, click **Customizations**, then select the Datadog plugin on the **Installed** tab
-    2. Open the plugin's **Accounts** tab and click **Sign out** next to `datadog-antigravity`. The domain isn't changing, so restarting the server would keep the current sign-in and the current organization
+    1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
+    2. Open the plugin's **Accounts** tab and click **Sign out** next to `mcp`
     3. Click **Sign in**, log in to Datadog in the browser, choose the target organization, and approve the access request
     4. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
 
     In the Antigravity CLI:
-    1. Run the command `/mcp`, reload the MCP configuration, and authenticate the `datadog-antigravity` server, choosing the target organization during sign-in
+    1. Run the command `/mcp`, reload the MCP configuration, and authenticate the `datadog_mcp` server, choosing the target organization during sign-in
 
 - If on a different domain:
   - Run the [Domain Flow](#domain-flow) telling the user to choose the target organization in the browser during sign-in.

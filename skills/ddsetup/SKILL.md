@@ -5,7 +5,7 @@ description: First-time initialization of the plugin's Datadog MCP server. When 
 
 ## Datadog MCP Server
 
-The id of the Datadog MCP Server referenced on this document is `datadog-antigravity`. You MUST use this specific server even if there are other Datadog servers.
+The id of the Datadog MCP Server referenced on this document is `datadog_mcp`. You MUST use this specific server even if there are other Datadog servers.
 
 **If tools from the plugin's Datadog MCP server are not in your available tools, you MUST still run this skill — do not conclude that Datadog is unavailable.** Absent tools mean the server needs setup or is temporarily disconnected; they are not evidence that the request cannot be fulfilled. The `datadog-server-state` check below is the authoritative source for what is actually happening.
 
@@ -68,12 +68,11 @@ Follow these steps in order:
 3. **Tell the user** that the Datadog MCP server has been initialized and to follow these steps:
 
    In the Antigravity app or IDE:
-   1. In the sidebar, click **Customizations**, then select the Datadog plugin on the **Installed** tab
-   2. On the plugin's **MCP** tab, click the ⋮ menu next to `datadog-antigravity` and select **Restart**
-   3. When the **Sign in required** banner appears, click **Go to Accounts** (or open the plugin's **Accounts** tab)
-   4. Click **Sign in**, log in to Datadog in the browser, and approve the access request
-   5. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
+   1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
+   2. Click **Go to Accounts** (or open the plugin's **Accounts** tab)
+   3. Click **Sign in**, log in to Datadog in the browser, and approve the access request
+   4. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
 
    In the Antigravity CLI:
    1. Run the command `/mcp` and reload the MCP configuration
-   2. Authenticate the `datadog-antigravity` server when prompted
+   2. Authenticate the `datadog_mcp` server when prompted
