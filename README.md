@@ -4,17 +4,18 @@ Query your Datadog data directly from Antigravity using natural language. Ask ab
 
 ## What you need
 
-- A [Datadog](https://www.datadoghq.com/) account
+- A [Datadog](https://www.datadoghq.com/) account with the [required permissions](https://docs.datadoghq.com/mcp_server/setup/#required-permissions)
 - [Antigravity](https://antigravity.google/) (app, IDE, or CLI) with plugin support
 
 ## Getting started
 
-Setup takes four steps. For a full walkthrough with screenshots and troubleshooting, see the [installation guide](docs/plugin-installation.md).
+Setup takes three steps. For a full walkthrough with screenshots and troubleshooting, see the [installation guide](https://github.com/datadog-labs/antigravity-plugin/wiki/Installation-instructions).
 
-1. **Install the plugin.** In **Customizations**, search the **Marketplace** tab for **Datadog** and click **+**. An MCP error at this point is expected, because the Datadog site isn't set up yet. From the CLI, run `agy plugin install datadog@antigravity-plugins-partners` instead.
+1. **Install the plugin.** In **Plugins**, search the **Marketplace** tab for **Datadog** and click **+**. An MCP error at this point is expected, because the Datadog site isn't set up yet. From the CLI, run `agy plugin install datadog@antigravity-plugins-partners` instead.
 2. **Run `/ddsetup`** in the chat and choose your Datadog site.
-3. **Restart the Datadog MCP server** from the plugin's **MCP** tab (⋮ → **Restart**).
-4. **Sign in** from the plugin's **Accounts** tab and approve access in your browser.
+3. **Sign in** from the plugin's **Accounts** tab and approve access in your browser.
+
+> **Updating the plugin resets your Datadog site.** After each update, run `/ddsetup` again. If the **Accounts** tab doesn't show **CONNECTED** afterwards, sign in again.
 
 ### Notes
 
@@ -46,7 +47,7 @@ List my dashboards
 
 **Was working before but stopped?** Run the `/ddconfig` command in Antigravity. It will check your site, authentication status, and network access to help diagnose the issue.
 
-**Stopped working after a plugin update?** Updating the plugin resets its configuration. Run `/ddsetup` again to reconnect.
+**Stopped working after a plugin update?** Updating the plugin resets its configuration, including your Datadog site. Run `/ddsetup` again, then sign in again if the **Accounts** tab doesn't show **CONNECTED**.
 
 ## Changing settings
 

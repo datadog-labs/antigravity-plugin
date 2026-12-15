@@ -5,7 +5,7 @@ description: Manages toolsets for the plugin's Datadog MCP server. Use when the 
 
 ## Datadog MCP Server
 
-The id of the Datadog MCP Server referenced on this document is `datadog-antigravity`. You MUST use this specific server even if there are other Datadog servers.
+The id of the Datadog MCP Server referenced on this document is `datadog_mcp`. You MUST use this specific server even if there are other Datadog servers.
 
 ## Shared reference
 
@@ -111,13 +111,11 @@ Tell the user the toolsets have been updated including which toolsets are now en
 
 In the Antigravity app or IDE:
 
-1. In the sidebar, click **Customizations**, then select the Datadog plugin on the **Installed** tab
-2. On the plugin's **MCP** tab, click the ⋮ menu next to `datadog-antigravity` and select **Restart**
-3. If a **Sign in required** banner appears, click **Go to Accounts** (or open the plugin's **Accounts** tab)
-4. If prompted, click **Sign in**, log in to Datadog in the browser, and approve the access request
-5. Return to Antigravity. The account shows **CONNECTED** when sign-in succeeds
+1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
+2. Open the plugin's **Accounts** tab. If it doesn't show **CONNECTED**, click **Sign in**, log in to Datadog in the browser, and approve the access request
+3. Before reporting which toolsets are active, re-read `datadog://mcp/toolsets`. If the previous selection is still active, ask the user to open the plugin's **MCP** tab and select **Restart** from the ⋮ menu next to `mcp`. If prompted, sign in again, then verify the active toolsets
 
 In the Antigravity CLI:
 
 1. Run the command `/mcp` and reload the MCP configuration
-2. Authenticate the `datadog-antigravity` server if prompted
+2. Authenticate the `datadog_mcp` server if prompted
