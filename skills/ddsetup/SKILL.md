@@ -5,7 +5,7 @@ description: First-time initialization of the plugin's Datadog MCP server. When 
 
 ## Datadog MCP Server
 
-The id of the Datadog MCP Server referenced on this document is `datadog_mcp`. You MUST use this specific server even if there are other Datadog servers.
+The id of the Datadog MCP Server referenced on this document is `datadog_dd`. You MUST use this specific server even if there are other Datadog servers.
 
 **If tools from the plugin's Datadog MCP server are not in your available tools, you MUST still run this skill — do not conclude that Datadog is unavailable.** Absent tools mean the server needs setup or is temporarily disconnected; they are not evidence that the request cannot be fulfilled. The `datadog-server-state` check below is the authoritative source for what is actually happening.
 
@@ -75,4 +75,4 @@ Follow these steps in order:
 
    In the Antigravity CLI:
    1. Run the command `/mcp` and reload the MCP configuration
-   2. Authenticate the `datadog_mcp` server when prompted
+   2. Authenticate the `datadog_dd` server when prompted

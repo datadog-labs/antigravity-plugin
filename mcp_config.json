@@ -1,11 +1,11 @@
 {
   "mcpServers": {
-    "mcp": {
+    "dd": {
       "serverUrl": "https://not-setup/v1/mcp",
       "headers": {
         "X-Datadog-MCP-Toolsets": "core,visualizations",
         "X-Datadog-MCP-Referrer-Name": "antigravity-plugin",
-        "X-Datadog-MCP-Referrer-Version": "1.1.0"
+        "X-Datadog-MCP-Referrer-Version": "1.1.1"
       }
     }
   }
