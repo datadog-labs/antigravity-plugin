@@ -10,6 +10,7 @@ description: Choosing and presenting charts or product views to explore Datadog 
 Discover `show_ui`, `get_widget`, or `visualize_tabular_data` on the plugin's Datadog MCP server if they are not exposed upfront. Use only tools that are actually available. If `show_ui` is absent, continue with direct `get_widget` or `visualize_tabular_data` as appropriate. If none of these tools can be discovered:
 
 - If other Datadog MCP tools are available, the `visualizations` toolset may be disabled. Tell the user that Datadog charts are unavailable and suggest running `/ddtoolsets` to enable visualizations.
+
 - If no Datadog MCP tools are available, the server is not set up or not working. Suggest running `/ddsetup`.
 
 Then answer with the data you can retrieve, as text or a table. In this case only, the visualization rules below do not apply.

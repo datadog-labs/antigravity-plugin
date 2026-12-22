@@ -5,13 +5,13 @@ description: Manages toolsets for the plugin's Datadog MCP server. Use when the 
 
 ## Datadog MCP Server
 
-The id of the Datadog MCP Server referenced on this document is `datadog_mcp`. You MUST use this specific server even if there are other Datadog servers.
+The id of the Datadog MCP Server referenced on this document is `datadog_dd`. You MUST use this specific server even if there are other Datadog servers.
 
 ## Shared reference
 
 **This is a hard gate, not a suggestion.** You MUST actually read [references/mcp-settings.md](references/mcp-settings.md) before proceeding and writing any user-facing text, asking any question, or performing any file edit suggested by this skill — even if you believe you already know its contents from a prior turn or a prior session. Do not answer from memory of Datadog site codes, domains, or file paths; the tables and path rules in that file are the only authoritative source, and they can differ from your general knowledge or from what you've seen in other contexts.
 
-The `references/mcp-settings.md` file contains the `datadog-server-state` check, registration file location, and editing rules used by the flows below.
+The `references/mcp-settings.md` file contains the `datadog-server-state` check and the other shared rules used by the flows below.
 
 ## Entry flow
 
@@ -40,14 +40,12 @@ Toolset aliases are a convenience, not a separate capability — a toolset alias
 
 ### How toolset defaults work
 
-The `X-Datadog-MCP-Toolsets` header value in the registration file controls which toolsets are active. There is no shell variable wrapper — the value is stored directly as a bare string. It has two states:
+The `X-Datadog-MCP-Toolsets` header value in the registration file controls which toolsets are active. There is no shell variable wrapper — the value is stored directly as a bare string. The plugin ships with its default list, `core,visualizations`. The value has two states:
 
-- **Empty** (`""`) — the server decides which toolsets to enable. This is the preferred state because the plugin automatically picks up new default toolsets added by the server in the future.
-- **Explicit** (`"core,alerting"`) — exactly these toolsets are enabled, nothing more. The server's defaults are ignored. If the server adds a new default toolset later, this plugin will NOT pick it up.
+- **Explicit** (`"core,alerting"`) — exactly these toolsets are enabled, nothing more.
+- **Empty** (`""`) — the server decides which toolsets to enable. This is a valid current state (for example, from a hand edit or an older plugin version), but never write an empty value.
 
-The order of toolsets in the comma-separated list is not meaningful. `core,alerting` and `alerting,core` are equivalent. When comparing lists (e.g. to check if the result matches the defaults), compare as sets, not strings.
-
-When computing changes, always prefer an empty value over an explicit list that happens to match the current defaults.
+The order of toolsets in the comma-separated list is not meaningful. `core,alerting` and `alerting,core` are equivalent. When comparing lists, compare as sets, not strings.
 
 ### 1. Gather toolset information
 
@@ -57,7 +55,7 @@ A toolset alias shows as currently enabled when every toolset in its `expandsTo`
 
 Also read the current `X-Datadog-MCP-Toolsets` header value from the `"headers"` field in the registration file. If it is empty (`""`), the user is currently using server defaults. If it has an explicit list, those are the manually selected toolsets.
 
-Any toolset name in the registration file that does not appear in the `datadog://mcp/toolsets` resource is unknown — ignore it when presenting to the user and silently drop it when writing the updated list.
+Any toolset name in the current selection that does not appear in the `datadog://mcp/toolsets` resource is unknown — ignore it when presenting to the user and silently drop it when writing the updated list.
 
 ### 2. Understand the user's intent
 
@@ -77,11 +75,10 @@ The user may refer to a toolset by its individual name or by a toolset alias nam
 
 Apply the user's changes to produce a new comma-separated value for the `X-Datadog-MCP-Toolsets` header:
 
-- First, expand any toolset alias names found in the current toolset list (from the registration file) and any toolset alias the user named (to add, remove, or as part of a replacement list) into their `expandsTo` sets of toolset names, then apply the add/remove/replace against that expanded set.
-- If the resulting list matches the default toolsets exactly → use an empty string (revert to server defaults).
-- If the user wants to revert to defaults (e.g. "reset", "use defaults") → use an empty string.
+- First, expand any toolset alias names found in the current toolset list (from step 1) and any toolset alias the user named (to add, remove, or as part of a replacement list) into their `expandsTo` sets of toolset names, then apply the add/remove/replace against that expanded set.
+- If the user wants to revert to defaults (e.g. "reset", "use defaults") → use the plugin's default list, `core,visualizations`.
 - If the resulting list contains every item in a toolset alias's `expandsTo` set → replace those items with the toolset alias name. If more than one toolset alias is fully covered, prefer the toolset alias that covers the most toolsets first, then repeat for whatever toolsets remain.
-- If all toolsets would be removed → use an empty string and warn the user that the server's default toolsets will be used instead.
+- If all toolsets would be removed → use the plugin's default list, `core,visualizations`, and warn the user that the plugin's default toolsets will be used instead.
 - If the resulting explicit list does not include `core` → warn the user before applying. The `core` toolset provides essential Datadog functionality and most workflows depend on it. Only proceed without `core` if the user explicitly confirms.
 - Otherwise → use the explicit comma-separated list.
 
@@ -97,12 +94,12 @@ Example — adding `alerting` when currently using server defaults (assuming `co
 "X-Datadog-MCP-Toolsets": "core,synthetics,alerting"
 ```
 
-Example — reverting to server defaults:
+Example — resetting to the plugin's defaults:
 
 ```
 "X-Datadog-MCP-Toolsets": "core,alerting"
   →
-"X-Datadog-MCP-Toolsets": ""
+"X-Datadog-MCP-Toolsets": "core,visualizations"
 ```
 
 ### 5. Confirm
@@ -113,9 +110,9 @@ In the Antigravity app or IDE:
 
 1. In the sidebar, click **Plugins**, then select the Datadog plugin on the **Installed** tab
 2. Open the plugin's **Accounts** tab. If it doesn't show **CONNECTED**, click **Sign in**, log in to Datadog in the browser, and approve the access request
-3. Before reporting which toolsets are active, re-read `datadog://mcp/toolsets`. If the previous selection is still active, ask the user to open the plugin's **MCP** tab and select **Restart** from the ⋮ menu next to `mcp`. If prompted, sign in again, then verify the active toolsets
+3. Before reporting which toolsets are active, re-read `datadog://mcp/toolsets`. If the previous selection is still active, ask the user to open the plugin's **MCP** tab and select **Restart** from the ⋮ menu next to `dd`. If prompted, sign in again, then verify the active toolsets
 
 In the Antigravity CLI:
 
 1. Run the command `/mcp` and reload the MCP configuration
-2. Authenticate the `datadog_mcp` server if prompted
+2. Authenticate the `datadog_dd` server if prompted

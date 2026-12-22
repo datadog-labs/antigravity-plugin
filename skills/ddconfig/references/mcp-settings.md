@@ -13,7 +13,7 @@ Beyond that, emit only what the current step instructs. Do not add setup tips, f
 
 ## Resolve the plugin's Datadog MCP server
 
-The plugin's Datadog MCP server is identified by `datadog_mcp`.
+The plugin's Datadog MCP server is identified by `datadog_dd`.
 
 ## Reading MCP resources
 
@@ -53,7 +53,7 @@ The toolsets are stored as a bare string in the `X-Datadog-MCP-Toolsets` header 
 
 ### Editing rule
 
-Edit the `serverUrl` string or the `X-Datadog-MCP-Toolsets` header value in the `"mcp"` server entry in the registration file. Leave everything else in the file untouched.
+Edit the `serverUrl` string or the `X-Datadog-MCP-Toolsets` header value in the `"dd"` server entry in the registration file. Leave everything else in the file untouched.
 
 To change the domain: replace the hostname in the `serverUrl` string — the part between `https://` and `/v1/`.
 
@@ -73,10 +73,10 @@ Setting an explicit toolset list:
 "X-Datadog-MCP-Toolsets": "core,visualizations"  →  "X-Datadog-MCP-Toolsets": "core,alerting"
 ```
 
-Clearing the toolset list back to server defaults:
+Resetting the toolset list to the plugin's defaults:
 
 ```
-"X-Datadog-MCP-Toolsets": "core,alerting"  →  "X-Datadog-MCP-Toolsets": ""
+"X-Datadog-MCP-Toolsets": "core,alerting"  →  "X-Datadog-MCP-Toolsets": "core,visualizations"
 ```
 
 ### The `not-setup` sentinel
